@@ -25,6 +25,8 @@ set(_spicy_targets
 include(CheckCXXCompilerFlag)
 if (NOT MSVC)
     check_cxx_compiler_flag("-Wno-changes-meaning" _has_no_changes_meaning_flag)
+    check_cxx_compiler_flag("-Wno-error=constant-logical-operand"
+                            _has_no_error_constant_logical_operand_flag)
 endif ()
 
 foreach (_target ${_spicy_targets})
@@ -42,6 +44,14 @@ foreach (_target ${_spicy_targets})
         target_compile_options(${_target} PRIVATE -Wno-changes-meaning)
     endif ()
 endforeach ()
+
+# Spicy vendors `SafeInt.hpp` which errors with gcc-17's
+# `-Wconstant-logical-operand` in Zeek targets that transitively include it.
+# Downgrade to a warning for `-Werror` builds until we can use
+# `add_subdirectory(... SYSTEM)` with cmake-3.25.
+if (_has_no_error_constant_logical_operand_flag)
+    list(APPEND WERROR_FLAG "-Wno-error=constant-logical-operand")
+endif ()
 
 # Disable Spicy unit test targets.
 #
