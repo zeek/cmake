@@ -149,10 +149,10 @@ endfunction ()
 include(ZeekPluginStatic)
 include(ZeekPluginDynamic)
 
-if (NOT ZEEK_PLUGIN_INTERNAL_BUILD AND ${CMAKE_MINIMUM_REQUIRED_VERSION} VERSION_LESS 3.15.0)
+if (NOT ZEEK_PLUGIN_INTERNAL_BUILD AND ${CMAKE_MINIMUM_REQUIRED_VERSION} VERSION_LESS 3.25.0)
     message(
         FATAL_ERROR
-            "Plugin requires CMake ${CMAKE_MINIMUM_REQUIRED_VERSION} which is less than Zeek's requirement (3.15.0). Please update cmake_minimum_required VERSION to 3.15 or higher."
+            "Plugin requires CMake ${CMAKE_MINIMUM_REQUIRED_VERSION} which is less than Zeek's requirement (3.25.0). Please update cmake_minimum_required VERSION to 3.25 or higher."
     )
 endif ()
 
